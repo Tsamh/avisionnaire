@@ -1,0 +1,11 @@
+# Concurrents suivis : domaine tel qu'il apparaît dans l'URL Trustpilot
+# (https://fr.trustpilot.com/review/<domaine>) et secteur pour les comparaisons.
+entreprises:
+  - domaine: www.cdiscount.com
+    secteur: généraliste
+  - domaine: www.fnac.com
+    secteur: culture et high-tech
+  - domaine: www.boulanger.com
+    secteur: électroménager et high-tech
+  - domaine: www.darty.com
+    secteur: électroménager et high-tech
