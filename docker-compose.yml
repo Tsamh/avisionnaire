@@ -1,0 +1,19 @@
+services:
+  scraper:
+    build: .
+    environment:
+      AVIS_MAX_PAGES: ${AVIS_MAX_PAGES:-3}
+      AVIS_DOWNLOAD_DELAY: ${AVIS_DOWNLOAD_DELAY:-3}
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+
+  # Exploration de la base SQLite dans le navigateur : http://localhost:8001
+  datasette:
+    image: datasetteproject/datasette:0.65.1
+    command: datasette serve --immutable /data/avis.db -h 0.0.0.0 -p 8001
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./data:/data:ro
+    profiles: ["explorer"]
